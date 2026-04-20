@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.15 0.02 255);
+  --muted: oklch(0.94 0.01 95);
+  --muted-foreground: oklch(0.4 0.02 255);
+  --card: color-mix(in oklab, white 85%, transparent);
+  --card-border: color-mix(in oklab, black 10%, transparent);
+  --primary: oklch(0.62 0.15 82);
+  --primary-foreground: oklch(0.15 0.02 255);
+  --ring: oklch(0.62 0.15 82);
+  --shadow: 0 20px 80px rgba(13, 19, 33, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.14 0.02 255);
+    --foreground: oklch(0.98 0.01 95);
+    --muted: oklch(0.20 0.02 255);
+    --muted-foreground: oklch(0.80 0.01 95);
+    --card: color-mix(in oklab, black 50%, transparent);
+    --card-border: color-mix(in oklab, white 12%, transparent);
+    --primary: oklch(0.72 0.14 82);
+    --primary-foreground: oklch(0.15 0.02 255);
+    --ring: oklch(0.72 0.14 82);
+    --shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(217, 164, 83, 0.12), transparent 32%),
+    radial-gradient(circle at top right, rgba(91, 146, 229, 0.08), transparent 26%),
+    var(--background);
+  color: var(--foreground);
+  text-rendering: optimizeLegibility;
+}
+
+a,
+button,
+input,
+textarea,
+select,
+summary {
+  outline-color: var(--ring);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--primary) 26%, transparent);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  padding: 0.75rem 1rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container-shell {
+  margin-inline: auto;
+  width: min(100% - 2rem, 1200px);
+}
+
+.glass-card {
+  border: 1px solid var(--card-border);
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.section-padding {
+  padding-block: clamp(4rem, 8vw, 7rem);
+}
+
+.fluid-display {
+  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.fluid-h2 {
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.fluid-body {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.75;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
